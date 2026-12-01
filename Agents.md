@@ -16,6 +16,7 @@
 - No `unwrap` in any case, always prefer `Result<...>` or `Option<T>` 
 - Avoid lifetime parameter if possible and accept cheap copies using types like `String` and `PathBuf`.
 - Always prefer BTreeMap.
+- - Do not create an empty struct and assign values like C code but instead either make fields public so that the struct can be created by `let t = struct T { field1: ..., field2: ... }` or `T::new(arg1, arg2, ...)`.
 - Avoid dynamic dispatch like fn(&T) -> String, only if the code or callback is really only known during runtime, like typical JIT related stuff. Always prefer static dispatch, like enums, for readability and code maintaince.
 - Avoid global constants, always make parameters configuration via clap derive structs.
 - Place llm prompts in a single rust file.
